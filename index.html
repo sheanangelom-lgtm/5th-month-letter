@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Love — Our Anniversary</title>
+
+  <!-- Google Fonts: elegant script + soft serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================================================
+       BACKGROUND LAYERS (floating hearts + particles)
+       These sit behind everything and animate continuously
+  ======================================================= -->
+  <div id="hearts-container" class="bg-layer" aria-hidden="true"></div>
+  <div id="particles-container" class="bg-layer" aria-hidden="true"></div>
+
+  <!-- ======================================================
+       LOADING SCREEN
+       Shown first while fonts / assets settle
+  ======================================================= -->
+  <div id="loading-screen">
+    <div class="loader-heart">
+      <span></span>
+      <span></span>
+    </div>
+    <p class="loader-text">loading our story<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+
+  <!-- ======================================================
+       LOCK SCREEN
+       Glassmorphism keypad, passcode = 0203
+  ======================================================= -->
+  <div id="lock-screen">
+    <div class="lock-card glass">
+      <div class="lock-icon">
+        <svg viewBox="0 0 24 24" width="34" height="34">
+          <path fill="currentColor" d="M12 17a2 2 0 0 0 2-2 2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2m6-9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1V6a5 5 0 0 1 10 0v2h1M12 3a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3Z"/>
+        </svg>
+      </div>
+      <h1 class="lock-title">Enter Our Date</h1>
+      <p class="lock-subtitle">Only you know the code to my heart</p>
+
+      <!-- Passcode dots display -->
+      <div id="passcode-dots" class="passcode-dots">
+        <span class="dot" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+        <span class="dot" data-index="3"></span>
+      </div>
+
+      <p id="lock-error" class="lock-error">Wrong code, try again 💔</p>
+
+      <!-- Animated keypad -->
+      <div class="keypad">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key key-empty" disabled></button>
+        <button class="key" data-key="0">0</button>
+        <button class="key key-del" data-key="del" aria-label="delete">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       MAIN SITE CONTENT (hidden until unlocked)
+  ======================================================= -->
+  <main id="main-content">
+
+    <!-- Background music -->
+    <audio id="bg-music" src="music/oursong.mp3" loop preload="auto"></audio>
+
+    <!-- Floating music toggle -->
+    <button id="music-toggle" class="glass" aria-label="toggle music">
+      <span class="music-bars">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+
+    <!-- ---------------- HERO / ENVELOPE SECTION ---------------- -->
+    <section id="envelope-section" class="section">
+      <p class="eyebrow">A little something for you</p>
+      <h2 class="section-title script">Happy 5th Month, My Wabbyy</h2>
+
+      <div id="envelope-wrapper">
+        <div id="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-peek"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-seal">
+            <span>💌</span>
+          </div>
+        </div>
+        <p id="envelope-hint">tap the envelope to open</p>
+      </div>
+    </section>
+
+    <!-- ---------------- LETTER SECTION ---------------- -->
+    <section id="letter-section" class="section">
+      <div id="letter-paper" class="glass">
+        <div class="letter-header">
+          <span class="letter-heart">❀</span>
+          <p class="letter-date">July 4th — Our Day</p>
+          <span class="letter-heart">❀</span>
+        </div>
+        <p id="typewriter-text" class="letter-body"></p>
+        <p class="letter-signoff">Forever and always,<br /><span class="script signature">Your Hubbyy</span></p>
+      </div>
+    </section>
+
+    <!-- ---------------- MEMORIES / PHOTOS SECTION ---------------- -->
+    <section id="memories-section" class="section">
+      <p class="eyebrow">Little moments, big love</p>
+      <h2 class="section-title script">Our Memories</h2>
+
+      <div class="photo-grid">
+        <figure class="photo-card glass">
+          <img src="images/photo1.jpg" alt="A cherished memory of us" loading="lazy" />
+          <figcaption>The day it all began</figcaption>
+        </figure>
+        <figure class="photo-card glass">
+          <img src="images/photo2.jpeg" alt="Another cherished memory of us" loading="lazy" />
+          <figcaption>Every moment with you</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ---------------- CLOSING SECTION ---------------- -->
+    <section id="closing-section" class="section">
+      <div class="closing-card glass">
+        <p class="closing-heart">♡</p>
+        <h3 class="script section-title">Here's to Many More Years</h3>
+        <p class="closing-text">Thank you for choosing me, today and every day.</p>
+      </div>
+    </section>
+
+    <!-- ---------------- FOOTER ---------------- -->
+    <footer id="site-footer">
+      <div class="footer-divider">
+        <span></span><span class="footer-heart">♥</span><span></span>
+      </div>
+      <p class="footer-text">Made with endless love, just for you</p>
+      <p class="footer-sub">&copy; <span id="footer-year"></span> — Our Story Continues</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
